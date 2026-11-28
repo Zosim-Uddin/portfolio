@@ -17,8 +17,9 @@ a:hover { color:white; }
 .skip:focus { transform:none; }
 .wrap { width:min(1040px,90%); margin-inline:auto; }
 .hero { background:linear-gradient(105deg,#0b1422 16%,#0b1422ce 62%,#0b142288),url('https://zosim-uddin.github.io/Josim-7430.github.io/Images/b3.jpg') center/cover; }
+.hero .wrap > div { min-width:0; }
 .hero .wrap { display:flex; align-items:center; gap:clamp(1.5rem,5vw,4rem); min-height:24rem; padding-block:4rem; }
-.portrait { width:clamp(105px,16vw,170px); aspect-ratio:1; border-radius:50%; object-fit:cover; border:3px solid #9bdbef; box-shadow:0 0 0 8px #8de6ff22; }
+.portrait { flex:none; height:auto; width:clamp(105px,16vw,170px); aspect-ratio:1; border-radius:50%; object-fit:cover; border:3px solid #9bdbef; box-shadow:0 0 0 8px #8de6ff22; }
 h1,h2,h3 { line-height:1.12; margin:0; }
 h1 { font-size:clamp(2.65rem,6.3vw,5rem); letter-spacing:-.05em; }
 h2 { font-size:clamp(1.85rem,4vw,2.75rem); letter-spacing:-.035em; }
@@ -42,8 +43,19 @@ summary { cursor:pointer; color:var(--accent); font-weight:700; }
 footer { background:#101d30; padding-block:2.5rem; text-align:center; }
 footer p { margin:.3rem 0; color:var(--muted); }
 .links { display:flex; justify-content:center; flex-wrap:wrap; gap:.6rem 1.3rem; margin:1rem 0; }
-@media(max-width:730px) { .cards { grid-template-columns:1fr; } }
-@media(max-width:560px) { .hero .wrap { flex-direction:column; align-items:flex-start; min-height:0; padding-block:2.5rem; } html { scroll-padding-top:7rem; } }
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 1rem; }
+  nav { position: static; }
+  nav .wrap { gap: .25rem 1rem; padding-block: .5rem; }
+  nav a, .links a, summary { display: flex; align-items: center; min-height: 44px; }
+  .hero .wrap { flex-direction: column; align-items: flex-start; min-height: 0; padding-block: 2.5rem; }
+  h1 { font-size: clamp(2rem, 8vw, 2.65rem); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .courses li { flex-direction: column; align-items: flex-start; gap: .2rem; }
+}
 </style>
 </head>
 <body>
